@@ -49,16 +49,7 @@ public abstract class Modulo97 {
      * @see #verifyCheckDigits(CharSequence)
      */
     public static int checksum(CharSequence input) {
-        if (input == null || !atLeastFiveNonSpaceCharacters(input)) {
-            throw new IBANParseException(
-                "The input must be non-null and contain at least five non-space characters.", input);
-        }
-        final char[] buffer = new char[input.length() * 2];
-        int offset = transform(input, 4, input.length(), buffer, 0);
-        offset = transform(input, 0, 4, buffer, offset);
-        final BigInteger sum = new BigInteger(new String(buffer, 0, offset));
-        final BigInteger remainder = sum.remainder(NINETY_SEVEN);
-        return remainder.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -69,13 +60,7 @@ public abstract class Modulo97 {
      * @throws IBANParseException if the input is in some way invalid.
      */
     public static int calculateCheckDigits(CharSequence input) {
-        if (input == null || input.length() < 5 || input.charAt(2) != '0' || input.charAt(3) != '0') {
-            throw new IBANParseException(
-                "The input must be non-null, have a minimum length of five characters, and the characters at indices 2 and 3 must be '0'.",
-                input
-            );
-        }
-        return 98 - checksum(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,21 +72,7 @@ public abstract class Modulo97 {
      * @since 1.9.0
      */
     public static int calculateCheckDigits(CharSequence countryCode, CharSequence bban) {
-        if (countryCode == null) {
-            throw new IBANParseException("countryCode is required but is null.", null);
-        }
-        if (bban == null) {
-            throw new IBANParseException("bban is required but is null.", null);
-        }
-        if (countryCode.length() != 2) {
-            throw new IBANParseException(
-                String.format("countryCode should be length 2 but is %d", countryCode.length()), countryCode);
-        }
-        if (countryCode.charAt(0) == ' ' || countryCode.charAt(1) == ' ') {
-            throw new IBANParseException("countryCode contains space character (0x20).", countryCode);
-        }
-        StringBuilder sb = new StringBuilder(countryCode).append("00").append(bban);
-        return calculateCheckDigits(sb);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +82,7 @@ public abstract class Modulo97 {
      * @throws IBANParseException if the input is in some way invalid.
      */
     public static boolean verifyCheckDigits(CharSequence input) {
-        return checksum(input) == 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -133,12 +104,12 @@ public abstract class Modulo97 {
                 dest[offset++] = c;
             } else if (c >= 'A' && c <= 'Z') {
                 int tmp = 10 + (c - 'A');
-                dest[offset++] = (char)('0' + tmp / 10);
-                dest[offset++] = (char)('0' + tmp % 10);
+                dest[offset++] = (char) ('0' + tmp / 10);
+                dest[offset++] = (char) ('0' + tmp % 10);
             } else if (c >= 'a' && c <= 'z') {
                 int tmp = 10 + (c - 'a');
-                dest[offset++] = (char)('0' + tmp / 10);
-                dest[offset++] = (char)('0' + tmp % 10);
+                dest[offset++] = (char) ('0' + tmp / 10);
+                dest[offset++] = (char) ('0' + tmp % 10);
             } else if (c != ' ') {
                 throw new IBANParseException("Invalid character '" + c + "'.", src.subSequence(srcPos, srcLen));
             }
@@ -156,6 +127,9 @@ public abstract class Modulo97 {
         return lookingFor == 0;
     }
 
-    /** Prevent instantiation of static utility class. */
-    private Modulo97() { }
+    /**
+     * Prevent instantiation of static utility class.
+     */
+    private Modulo97() {
+    }
 }

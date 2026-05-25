@@ -19,8 +19,12 @@ package nl.garvelink.iban;
  * Base class for all exceptions thrown by this library.
  */
 public abstract class IBANException extends IllegalArgumentException {
+
     private static final long serialVersionUID = 1L;
-    /** The erroneous input. */
+
+    /**
+     * The erroneous input.
+     */
     private final String failedInput;
 
     IBANException(String message, CharSequence failedInput) {
@@ -33,6 +37,6 @@ public abstract class IBANException extends IllegalArgumentException {
      * @return the unparsed input.
      */
     public final CharSequence getFailedInput() {
-        return failedInput;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

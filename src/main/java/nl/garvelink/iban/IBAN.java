@@ -39,9 +39,10 @@ public final class IBAN implements Serializable {
      * A comparator that puts IBAN's into lexicographic ordering, per {@link String#compareTo(String)}.
      */
     public static final Comparator<IBAN> LEXICAL_ORDER = new Comparator<IBAN>() {
+
         @Override
         public int compare(IBAN iban, IBAN iban2) {
-            return iban.value.compareTo(iban2.value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     };
 
@@ -115,13 +116,7 @@ public final class IBAN implements Serializable {
      * @see #valueOf(CharSequence)
      */
     public static IBAN parse(CharSequence input) {
-        if (input == null || input.length() == 0) {
-            throw new IBANParseException("Input is null or empty string.", input);
-        }
-        if (!(isLetterOrDigit(input.charAt(0)) && isLetterOrDigit(input.charAt(input.length() - 1)))) {
-            throw new IBANParseException("Input begins or ends in an invalid character.", input);
-        }
-        return new IBAN(toPlain(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -132,10 +127,7 @@ public final class IBAN implements Serializable {
      * @see #parse(CharSequence)
      */
     public static IBAN valueOf(CharSequence input) {
-        if (input == null) {
-            return null;
-        }
-        return parse(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -147,15 +139,7 @@ public final class IBAN implements Serializable {
      * @since 1.9.0
      */
     public static IBAN compose(CharSequence countryCode, CharSequence bban) {
-        StringBuilder sb =
-            new StringBuilder(CountryCodes.LONGEST_IBAN_LENGTH).append(countryCode).append("00").append(bban);
-        int checkDigits = Modulo97.calculateCheckDigits(sb);
-        if (checkDigits < 10) {
-            sb.setCharAt(3, (char)('0' + checkDigits));
-        } else {
-            sb.replace(2, 4, Integer.toString(checkDigits));
-        }
-        return parse(sb);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +157,7 @@ public final class IBAN implements Serializable {
      * @return the two-letter country code.
      */
     public String getCountryCode() {
-        return value.substring(0, 2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -181,7 +165,7 @@ public final class IBAN implements Serializable {
      * @return the two check digits.
      */
     public String getCheckDigits() {
-        return value.substring(2, 4);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,7 +173,7 @@ public final class IBAN implements Serializable {
      * @return true if SEPA, false if non-SEPA.
      */
     public boolean isSEPA() {
-        return this.sepa;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,7 +182,7 @@ public final class IBAN implements Serializable {
      * @since 1.6.0
      */
     public boolean isInSwiftRegistry() {
-        return this.inSwiftRegistry;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,19 +190,17 @@ public final class IBAN implements Serializable {
      * @return the unformatted IBAN number.
      */
     public String toPlainString() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof IBAN)) return false;
-        return value.equals(((IBAN) o).value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return value.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,13 +210,7 @@ public final class IBAN implements Serializable {
      */
     @Override
     public String toString() {
-        // This code is using a non-threadsafe (but still nullsafe) assignment. The addSpaces() operation is
-        // idempotent, so no harm done if it happens to run more than once. I expect concurrent use to be rare.
-        String vp = valuePretty;
-        if (vp == null) {
-            vp = valuePretty = addSpaces(value);
-        }
-        return vp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -242,9 +218,7 @@ public final class IBAN implements Serializable {
      * This differs from {@link Character#isLetterOrDigit(char)} because it doesn't understand non-Western characters.
      */
     private static boolean isLetterOrDigit(char c) {
-        return (c >= '0' && c <= '9')
-            || (c >= 'A' && c <= 'Z')
-            || (c >= 'a' && c <= 'z');
+        return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
     }
 
     /**
@@ -255,8 +229,7 @@ public final class IBAN implements Serializable {
      * @return plain IBAN
      */
     public static String toPlain(CharSequence input) {
-        // if SPACE_PATTERN is not found this returns input.toString();
-        return SPACE_PATTERN.matcher(input).replaceAll("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,7 +241,7 @@ public final class IBAN implements Serializable {
      * @return pretty printed IBAN
      */
     public static String toPretty(CharSequence input) {
-        return addSpaces(toPlain(input));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,8 +282,7 @@ public final class IBAN implements Serializable {
      * @throws ClassNotFoundException never.
      * @since 1.8.0
      */
-    private void readObject(java.io.ObjectInputStream stream)
-            throws IOException, ClassNotFoundException {
+    private void readObject(java.io.ObjectInputStream stream) throws IOException, ClassNotFoundException {
         throw new InvalidObjectException("This type can only be deserialized from its memento type.");
     }
 
@@ -320,8 +292,7 @@ public final class IBAN implements Serializable {
      * @throws ObjectStreamException always.
      * @since 1.8.0
      */
-    private void readObjectNoData()
-            throws ObjectStreamException {
+    private void readObjectNoData() throws ObjectStreamException {
         throw new InvalidObjectException("This type can only be deserialized from its memento type.");
     }
 
@@ -342,7 +313,9 @@ public final class IBAN implements Serializable {
      * @since 1.8.0
      */
     static final class Memento implements Externalizable {
+
         private static final long serialVersionUID = 1L;
+
         private String value;
 
         public Memento() {
@@ -356,26 +329,19 @@ public final class IBAN implements Serializable {
 
         @Override
         public void writeExternal(ObjectOutput out) throws IOException {
-            out.writeLong(serialVersionUID);
-            out.writeUTF(this.value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException {
-            long serialUID = in.readLong();
-            if (serialUID == 1L) {
-                this.value = in.readUTF();
-            } else {
-                throw new InvalidObjectException("Unsupported serial version: " + serialUID);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Object readResolve() throws ObjectStreamException {
             try {
                 return IBAN.parse(this.value);
             } catch (IllegalArgumentException e) {
-                InvalidObjectException ioe = new InvalidObjectException(
-                        "Cannot decode serialized form: " + e.getMessage());
+                InvalidObjectException ioe = new InvalidObjectException("Cannot decode serialized form: " + e.getMessage());
                 ioe.initCause(e);
                 throw ioe;
             }

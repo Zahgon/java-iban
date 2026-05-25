@@ -19,15 +19,21 @@ package nl.garvelink.iban;
  * Indicates that a candate IBAN failed validation because it's the wrong length for its country code.
  */
 public class WrongLengthException extends IBANException {
+
     private static final long serialVersionUID = 2L;
-    /** Actual length of input. */
+
+    /**
+     * Actual length of input.
+     */
     private final int actualLength;
-    /** Expected length of input. */
+
+    /**
+     * Expected length of input.
+     */
     private final int expectedLength;
 
     WrongLengthException(String failedInput, int expectedLength) {
-        super("Input failed length validation: found " + failedInput.length() + ", but expect "
-                + expectedLength + " for country code.", failedInput);
+        super("Input failed length validation: found " + failedInput.length() + ", but expect " + expectedLength + " for country code.", failedInput);
         this.actualLength = failedInput.length();
         this.expectedLength = expectedLength;
     }
@@ -37,7 +43,7 @@ public class WrongLengthException extends IBANException {
      * @return expected length of country IBAN.
      */
     public int getExpectedLength() {
-        return expectedLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,6 +51,6 @@ public class WrongLengthException extends IBANException {
      * @return length of {@link #getFailedInput()}.
      */
     public int getActualLength() {
-        return actualLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

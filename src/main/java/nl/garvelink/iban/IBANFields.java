@@ -17,7 +17,6 @@
  */
 package nl.garvelink.iban;
 
-
 import java.util.Optional;
 
 /**
@@ -47,7 +46,7 @@ public class IBANFields {
      * @return the bank ID for this IBAN, or <code>EMPTY</code> if unknown.
      */
     public static Optional<String> getBankIdentifier(IBAN iban) {
-        return Optional.ofNullable(CountryCodes.getBankIdentifier(iban));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,9 +55,12 @@ public class IBANFields {
      * @return the branch ID for this IBAN, or <code>EMPTY</code> if unknown.
      */
     public static Optional<String> getBranchIdentifier(IBAN iban) {
-        return Optional.ofNullable(CountryCodes.getBranchIdentifier(iban));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Prevent instantiation of static utility class. */
-    private IBANFields() { }
+    /**
+     * Prevent instantiation of static utility class.
+     */
+    private IBANFields() {
+    }
 }

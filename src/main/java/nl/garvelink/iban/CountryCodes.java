@@ -19,7 +19,6 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
-
 import static nl.garvelink.iban.CountryCodesData.*;
 
 /**
@@ -59,7 +58,7 @@ public abstract class CountryCodes {
      * @return the array index, or -1.
      */
     static int indexOf(String countryCode) {
-        return Arrays.binarySearch(COUNTRY_CODES, countryCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,14 +67,7 @@ public abstract class CountryCodes {
      * @return the bank ID for this IBAN, or <code>null</code> if unknown.
      */
     static String getBankIdentifier(IBAN iban) {
-        int index = CountryCodes.indexOf(iban.getCountryCode());
-        if (index > -1) {
-            int data = BANK_CODE_BRANCH_CODE[index];
-            int bankIdBegin = data & BANK_IDENTIFIER_BEGIN_MASK;
-            int bankIdEnd = (data & BANK_IDENTIFIER_END_MASK) >>> BANK_IDENTIFIER_END_SHIFT;
-            return bankIdBegin != 0 ? iban.toPlainString().substring(bankIdBegin, bankIdEnd) : null;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,14 +76,7 @@ public abstract class CountryCodes {
      * @return the branch ID for this IBAN, or <code>null</code> if unknown.
      */
     static String getBranchIdentifier(IBAN iban) {
-        int index = CountryCodes.indexOf(iban.getCountryCode());
-        if (index > -1) {
-            int data = BANK_CODE_BRANCH_CODE[index];
-            int branchIdBegin = (data & BRANCH_IDENTIFIER_BEGIN_MASK) >>> BRANCH_IDENTIFIER_BEGIN_SHIFT;
-            int branchIdEnd = (data & BRANCH_IDENTIFIER_END_MASK) >>> BRANCH_IDENTIFIER_END_SHIFT;
-            return branchIdBegin != 0 ? iban.toPlainString().substring(branchIdBegin, branchIdEnd) : null;
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,11 +86,7 @@ public abstract class CountryCodes {
      * @throws NullPointerException if the input is null.
      */
     public static int getLengthForCountryCode(CharSequence countryCode) {
-        int index = indexOf(countryCode.toString());
-        if (index > -1) {
-            return COUNTRY_IBAN_LENGTHS[index] & REMOVE_METADATA_MASK;
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,11 +96,7 @@ public abstract class CountryCodes {
      * @throws NullPointerException if the input is null.
      */
     public static boolean isSEPACountry(CharSequence countryCode) {
-        int index = indexOf(countryCode.toString());
-        if (index > -1) {
-            return (COUNTRY_IBAN_LENGTHS[index] & SEPA) == SEPA;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,11 +106,7 @@ public abstract class CountryCodes {
      * @throws NullPointerException if the input is null.
      */
     public static boolean isInSwiftRegistry(CharSequence countryCode) {
-        int index = indexOf(countryCode.toString());
-        if (index > -1) {
-            return (COUNTRY_IBAN_LENGTHS[index] & SWIFT) == SWIFT;
-        }
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,7 +114,7 @@ public abstract class CountryCodes {
      * @return the collection of known country codes, upper case, in alphabetical order.
      */
     public static Collection<String> getKnownCountryCodes() {
-        return Collections.unmodifiableList(Arrays.asList(COUNTRY_CODES));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,10 +123,7 @@ public abstract class CountryCodes {
      * @return {@code true} if {@code aCountryCode} is a two-letter, uppercase String present in {@link #getKnownCountryCodes()}.
      */
     public static boolean isKnownCountryCode(CharSequence aCountryCode) {
-        if (aCountryCode == null || aCountryCode.length() != 2) {
-            return false;
-        }
-        return indexOf(aCountryCode.toString()) >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -162,7 +132,7 @@ public abstract class CountryCodes {
      * @since 1.7.0
      */
     public static LocalDate getLastUpdateDate() {
-        return LocalDate.parse(LAST_UPDATE_DATE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -171,9 +141,12 @@ public abstract class CountryCodes {
      * @since 1.7.0
      */
     public static String getLastUpdateRevision() {
-        return LAST_UPDATE_REV;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Prevent instantiation of static utility class. */
-    private CountryCodes() { }
+    /**
+     * Prevent instantiation of static utility class.
+     */
+    private CountryCodes() {
+    }
 }

@@ -42,7 +42,7 @@ public class IBANFieldsCompat {
      * @return the bank ID for this IBAN, or null if unknown.
      */
     public static String getBankIdentifier(IBAN iban) {
-        return CountryCodes.getBankIdentifier(iban);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,9 +51,12 @@ public class IBANFieldsCompat {
      * @return the branch ID for this IBAN, or null if unknown.
      */
     public static String getBranchIdentifier(IBAN iban) {
-        return CountryCodes.getBranchIdentifier(iban);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Prevent instantiation of static utility class. */
-    private IBANFieldsCompat() { }
+    /**
+     * Prevent instantiation of static utility class.
+     */
+    private IBANFieldsCompat() {
+    }
 }
